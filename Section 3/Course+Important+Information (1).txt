@@ -1,0 +1,12 @@
+
+
+https://developer.salesforce.com/agentforce-workshop/data-cloud/1-ingest-crm-contacts
+
+Package 1 to install : /packaging/installPackage.apexp?p0=04tWx0000001WU5IAM
+
+Package 2 to install : /packaging/installPackage.apexp?p0=04tHr000000ku4k 
+
+Package 3 to install:  /packagingSetupUI/ipLanding.app?apvId=04tJ5000000gP9WIAU&src=U
+
+
+

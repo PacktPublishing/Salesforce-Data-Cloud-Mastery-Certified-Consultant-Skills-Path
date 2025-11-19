@@ -1,0 +1,146 @@
+{
+	"info": {
+		"_postman_id": "5c9afdb2-d4a2-422a-8afa-88e2e16aed31",
+		"name": "DataCloudIngetionAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5910944"
+	},
+	"item": [
+		{
+			"name": "Step1:GetSalesforceAccessToken",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "3MVG9WVXk15qiz1LAhIJj9xOekHiuNdli0IEbA78wYLiQG5mZrKzd4knZ4zkpQH2M5upLiAwzDN9AwBeOn.Y5",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "06D8CF02C226CDD00F95DAC1350F3EB132E8BBFB62029C4C7709266FFA6715CC",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "epic.37401738018698612@orgfarm.th",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "Guni@14790",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://login.salesforce.com/services/oauth2/token",
+					"protocol": "https",
+					"host": [
+						"login",
+						"salesforce",
+						"com"
+					],
+					"path": [
+						"services",
+						"oauth2",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Step2. GetDataCloudAccessToken",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "urn:salesforce:grant-type:external:cdp",
+							"type": "text"
+						},
+						{
+							"key": "subject_token",
+							"value": "00DdM00000IPXZW!AQEAQF3H016uVG1HIJE8e.5J2m_JroNMOYjU122J7uDkdBuFLSkQ2Ub4e5siPf33OhSScHPCF4JPb7uXbscnq4pcwe1oVyLq",
+							"type": "text"
+						},
+						{
+							"key": "subject_token_type",
+							"value": "urn:ietf:params:oauth:token-type:access_token",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://orgfarm-c47c9ecba6-dev-ed.develop.my.salesforce.comservices/a360/token",
+					"protocol": "https",
+					"host": [
+						"orgfarm-c47c9ecba6-dev-ed",
+						"develop",
+						"my",
+						"salesforce",
+						"comservices"
+					],
+					"path": [
+						"a360",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Step3. IngestionStreamingAPI",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJDT1JFLjAwREVFMDAwMDAwMW5ZOS4xNzE0NDUzMjA3NTU5IiwidHlwIjoiSldUIiwiYWxnIjoiRVMyNTYifQ.eyJzdWIiOiJodHRwczovL2xvZ2luLnNhbGVzZm9yY2UuY29tL2lkLzAwREVFMDAwMDAwMW5ZOTJBSS8wMDVFRTAwMDAwUHJLVGRZQU4iLCJzY3AiOiJjZHBfaW5nZXN0X2FwaSIsImlzcyI6Imh0dHBzOi8vbG9naW4uc2FsZXNmb3JjZS5jb20vIiwib3JnSWQiOiIwMERFRTAwMDAwMDFuWTkiLCJpc3N1ZXJUZW5hbnRJZCI6ImNvcmUvcHJvZC8wMERFRTAwMDAwMDFuWTkyQUkiLCJzZmFwcGlkIjoiM01WRzlJYnZOTFZwX0hrRzZQeTVNV05POTJDT2Nqc2NZdm1SMlYyQXExd1l3MGFPOXBlQXd0V1NIcFRud041TUQuRWRmbWdMYTAzaGMueWs2SnVxeCIsImF1ZGllbmNlVGVuYW50SWQiOiJhMzYwL3Byb2QvOTMyNWExNmM4N2I1NDEwN2FmYTUxYmNjNDYxOTJmZTIiLCJjdXN0b21fYXR0cmlidXRlcyI6eyJkYXRhc3BhY2UiOiJkZWZhdWx0In0sImF1ZCI6ImFwaS5hMzYwLnNhbGVzZm9yY2UuY29tIiwibmJmIjoxNzE4OTkwMjE1LCJzZm9pZCI6IjAwREVFMDAwMDAwMW5ZOSIsInNmdWlkIjoiMDA1RUUwMDAwMFByS1RkIiwiZXhwIjoxNzE4OTk3MjQ4LCJpYXQiOjE3MTg5OTAyNzUsImp0aSI6Ijc2YmViZGZjLTA3MDgtNDkyYi1hMGUzLWQ3NDM5NzM3Y2MzYSJ9.G6S9LsdLRrGfrcK4s0YEIcEAWd4qzYnHrJa5sJOCtVEZa8N0kF8TBRrEQ2ppU7n2LVFXHloXqplde88AtjeQRw",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n     \"data\": [\n              { \n                 \"panel_id\": \"1038271234\" ,\n                 \"daily_cuf\": 98,\n                  \"datetime\": \"2023-05-30'T' 08:00:00.000 'Z'\"\n              }\n         ]\n}\n"
+				},
+				"url": {
+					"raw": "https://my3w0zlcgnst0mjqg42dq9ddmq.c360a.salesforce.com/api/v1/ingest/sources/TestIngestion/performance_summary",
+					"protocol": "https",
+					"host": [
+						"my3w0zlcgnst0mjqg42dq9ddmq",
+						"c360a",
+						"salesforce",
+						"com"
+					],
+					"path": [
+						"api",
+						"v1",
+						"ingest",
+						"sources",
+						"TestIngestion",
+						"performance_summary"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

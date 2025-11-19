@@ -1,0 +1,27 @@
+openapi: 3.0.3 
+components: 
+ schemas: 
+  performance_summary: 
+    type: object 
+    properties: 
+      panel_id: 
+        type: string 
+      datetime: 
+        type: string 
+        format: date-time 
+      daily_cuf: 
+        type: number 
+  panel_readings: 
+    type: object 
+    properties: 
+      panel_id: 
+        type: string 
+      datetime: 
+        type: string 
+        format: date-time 
+      voltage: 
+        type: number 
+      temperature: 
+        type: number 
+      light_intensity: 
+        type: number
